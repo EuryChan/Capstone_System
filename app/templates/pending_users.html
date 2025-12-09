@@ -628,6 +628,117 @@
                 justify-content: center;
             }
         }
+        
+        @media (max-width: 1024px) {
+
+            .sidebar {
+                width: 220px; /* smaller sidebar for tablets */
+            }
+
+            .main-content {
+                margin-left: 220px;
+                padding: 28px;
+            }
+
+            .user-info {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+        }
+
+        /* ---------- MOBILE (<=768px) ---------- */
+        @media (max-width: 768px) {
+
+            /* Sidebar becomes hidden by default */
+            .sidebar {
+                position: fixed;
+                left: -260px;
+                top: 0;
+                height: 100vh;
+                width: 260px;
+                transition: left 0.3s ease;
+                z-index: 1000;
+            }
+
+            /* Toggle class to show sidebar */
+            .sidebar.show {
+                left: 0;
+            }
+
+            /* Main content takes full width */
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            /* Header text slightly smaller */
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            /* Cards adjust padding */
+            .section-card {
+                padding: 22px;
+            }
+
+            /* User card layout stacks vertically */
+            .user-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            /* Buttons stack full width */
+            .action-buttons {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            /* Confirmation modal width fix */
+            .confirm-dialog {
+                width: 95%;
+                max-width: 380px;
+            }
+        }
+
+        /* ---------- SMALL MOBILE (<=480px) ---------- */
+        @media (max-width: 480px) {
+
+            /* Even smaller header */
+            .header h1 {
+                font-size: 1.25rem;
+            }
+
+            .section-card {
+                padding: 18px;
+            }
+
+            .user-card,
+            .approved-user-card {
+                padding: 14px;
+            }
+
+            .user-name {
+                font-size: 1rem;
+            }
+
+            .user-meta {
+                font-size: 0.8rem;
+            }
+
+            .btn {
+                padding: 10px 14px;
+                font-size: 0.8125rem;
+            }
+        }
+
+
+        
     </style>
 </head>
 <body>

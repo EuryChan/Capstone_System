@@ -15,7 +15,18 @@ body {
   overflow-x: hidden;
 }
 
-/* ========== DESKTOP STYLES (1024x746) ========== */
+/* ========== UTILITY CLASSES ========== */
+.status-info-grid {
+  display: grid;
+}
+
+.upload-section {
+  margin: 25px 0;
+  border-radius: 12px;
+  border: 2px dashed #9ca3af;
+}
+
+/* ========== DESKTOP STYLES (1024px+) ========== */
 @media (min-width: 1024px) {
   body {
     font-size: 16px;
@@ -147,10 +158,11 @@ body {
   }
 }
 
-/* ========== MOBILE STYLES (320px - 767px) ========== */
+/* ========== MOBILE STYLES (≤767px) ========== */
 @media (max-width: 767px) {
-  /* Welcome Page Mobile */
-  .welcome-container {
+  .welcome-container,
+  .content,
+  .detail-container {
     padding: 15px;
   }
 
@@ -170,22 +182,20 @@ body {
     margin-bottom: 30px;
   }
 
-  .get-started-btn {
-    padding: 14px 40px;
-    font-size: 16px;
+  .get-started-btn,
+  .update-btn,
+  .view-btn,
+  .upload-section button,
+  .detail-card > div:last-child button {
     width: 100%;
-  }
-
-  /* Main Content Mobile */
-  .content {
-    padding: 15px 20px;
+    padding: 12-14px 20px;
+    font-size: 13-16px;
   }
 
   .logo {
     width: 60px;
   }
 
-  /* Top Bar Mobile */
   .top-bar {
     flex-direction: column;
     align-items: flex-start;
@@ -228,7 +238,6 @@ body {
     height: 18px !important;
   }
 
-  /* Filter Tabs Mobile */
   .filter-tabs {
     flex-direction: column;
     gap: 8px;
@@ -247,23 +256,23 @@ body {
     margin-top: 5px;
   }
 
-  /* Barangay Header Mobile */
-  .barangay-header {
+  .barangay-header,
+  .detail-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    gap: 8-15px;
     padding: 0 0 15px 0;
   }
 
-  .barangay-header h2 {
-    font-size: 22px;
+  .barangay-header h2,
+  .detail-header h2 {
+    font-size: 20px;
   }
 
   .date {
     font-size: 12px;
   }
 
-  /* Task Card Mobile */
   .task-card {
     flex-direction: column;
     align-items: flex-start;
@@ -291,20 +300,12 @@ body {
     width: 100%;
   }
 
-  .view-btn {
-    width: 100%;
-    padding: 12px 20px;
-  }
-
-  /* Notification Mobile */
   .barangay-notification-dropdown {
     width: 95%;
-    max-width: 95%;
     left: 2.5%;
     right: 2.5%;
-    top: 50%;
-    transform: translate(0, -50%) scale(0.9);
     max-height: 80vh;
+    transform: translate(0, -50%) scale(0.9);
   }
 
   .barangay-notification-dropdown.show {
@@ -317,10 +318,6 @@ body {
   }
 
   .notification-header h3 {
-    font-size: 16px;
-  }
-
-  .notification-header h3 i {
     font-size: 16px;
   }
 
@@ -361,42 +358,6 @@ body {
     font-size: 11px;
   }
 
-  /* Detail Page Mobile */
-  .detail-container {
-    padding: 15px;
-  }
-
-  .detail-card {
-    padding: 20px;
-  }
-
-  .detail-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 15px;
-    margin-bottom: 20px;
-  }
-
-  .detail-header h2 {
-    font-size: 20px;
-  }
-
-  .detail-header .date {
-    font-size: 12px;
-  }
-
-  .update-btn {
-    width: 100%;
-    padding: 12px 20px;
-    font-size: 13px;
-  }
-
-  .detail-description {
-    font-size: 14px;
-    margin-bottom: 20px;
-  }
-
-  /* Status Info Grid Mobile */
   .status-info-grid {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -416,10 +377,8 @@ body {
     font-size: 14px;
   }
 
-  /* Upload Section Mobile */
   .upload-section {
     padding: 20px;
-    margin: 15px 0;
   }
 
   .upload-section label {
@@ -431,17 +390,6 @@ body {
     margin-bottom: 12px;
   }
 
-  .upload-section button {
-    width: 100%;
-    padding: 12px 20px;
-    font-size: 13px;
-  }
-
-  .upload-section button img {
-    width: 18px !important;
-    height: 18px !important;
-  }
-
   #imageCount,
   #documentCount {
     display: block;
@@ -450,7 +398,6 @@ body {
     font-size: 12px;
   }
 
-  /* File Item Mobile */
   .file-item > div {
     flex-direction: column;
     align-items: flex-start;
@@ -467,7 +414,6 @@ body {
     font-size: 11px;
   }
 
-  /* Action Buttons Mobile */
   .detail-card > div:last-child {
     flex-direction: column;
     gap: 10px;
@@ -479,7 +425,6 @@ body {
     font-size: 14px;
   }
 
-  /* Modal Mobile */
   .modal-content {
     width: 95%;
     max-width: 95%;
@@ -504,7 +449,6 @@ body {
     padding: 12px 20px;
   }
 
-  /* Toast Mobile */
   .toast {
     bottom: 15px;
     right: 15px;
@@ -513,7 +457,6 @@ body {
     font-size: 13px;
   }
 
-  /* Loading Mobile */
   .loading {
     padding: 40px 20px;
   }
@@ -524,7 +467,6 @@ body {
     border-width: 3px;
   }
 
-  /* User Dropdown Mobile */
   .user-dropdown {
     right: 0;
     min-width: 120px;
@@ -535,7 +477,6 @@ body {
     font-size: 13px;
   }
 
-  /* Notification Badge Mobile */
   .notification-badge {
     top: -3px;
     right: -3px;
@@ -545,30 +486,18 @@ body {
   }
 }
 
-/* ========== EXTRA SMALL MOBILE (320px - 480px) ========== */
+/* ========== EXTRA SMALL MOBILE (≤480px) ========== */
 @media (max-width: 480px) {
-  .welcome-card h1 {
-    font-size: 20px;
-  }
-
-  .top-bar h1 {
-    font-size: 18px !important;
-  }
-
-  .barangay-header h2 {
-    font-size: 20px;
+  .welcome-card h1,
+  .top-bar h1,
+  .barangay-header h2,
+  .detail-header h2,
+  .notification-header h3 {
+    font-size: 14px-20px;
   }
 
   .task-card h3 {
     font-size: 15px;
-  }
-
-  .detail-header h2 {
-    font-size: 18px;
-  }
-
-  .notification-header h3 {
-    font-size: 14px;
   }
 }
 
@@ -590,17 +519,6 @@ body {
   .detail-container {
     overflow-y: auto;
   }
-}
-
-/* ========== UTILITY CLASSES ========== */
-.status-info-grid {
-  display: grid;
-}
-
-.upload-section {
-  margin: 25px 0;
-  border-radius: 12px;
-  border: 2px dashed #9ca3af;
 }
 
 /* ========== ACCESSIBILITY ========== */

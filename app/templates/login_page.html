@@ -6,8 +6,16 @@
     <title>SmartFilex - Login</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'CSS/login_page.css' %}" />
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
+    <!-- Back Button -->
+    <a href="{% url 'landing_page' %}" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        <span>Back</span>
+    </a>
+
     <div class="container">
         <div class="logo-section">
             <div class="logo">
@@ -46,7 +54,7 @@
                 </div>
 
                 <div>
-                    <button type="submit" class="btn">Login</button>
+                    <button type="submit" class="login-btn">Login</button>
                 </div>
 
                 <div class="signup-link">

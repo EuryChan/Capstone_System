@@ -1,60 +1,76 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sign Up - SmartFilex</title>
-  <link rel="stylesheet" href="{% static 'CSS/signup_page.css' %}">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SmartFilex - Sign Up</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'CSS/signup_page.css' %}" />
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
-  <div class="signup-container">
-    <div class="left-section">
-      <img src="{% static 'Pictures/logo1.png' %}" alt="DILG Logo">
-    </div>
+    <!-- Back Button -->
+    <a href="{% url 'landing_page' %}" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        <span>Back</span>
+    </a>
 
-    <div class="right-section">
-      <div class="form-box">
-        <h2>SmartFilex</h2>
-        <form method="POST" action="{% url 'signup_page' %}">
-          {% csrf_token %}
-          <div class="form-group">
-            <label for="username">Username</label>
-            <input type="text" name="username" id="username" required>
-          </div>
-
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" name="email" id="email" required>
-          </div>
-
-          <div class="form-group">
-            <label for="role">Role</label>
-            <select name="role" id="role" required>
-              <option value="">Select role</option>
-              <option value="Barangay Official">Barangay Official</option>
-              <option value="Municipal Officer">Municipal Officer</option>
-              <option value="DILG Staff">DILG Staff</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="password1">Password</label>
-            <input type="password" name="password1" id="password1" required>
-          </div>
-
-          <div class="form-group">
-            <label for="password2">Confirm Password</label>
-            <input type="password" name="password2" id="password2" required>
-          </div>
-
-          <button type="submit" class="btn-submit">Signup</button>
-        </form>
-        <div class="login-link">
-          Already have an account? <a href="{% url 'login_page' %}">Login</a>
+    <div class="signup-container">
+        <div class="left-section">
+            <img src="{% static 'Pictures/logo1.png' %}" alt="Logo" />
         </div>
-      </div>
+        <div class="right-section">
+            <form class="form-box" method="POST" action="{% url 'signup_page' %}">
+                {% csrf_token %}
+                
+                <h2>Create Account</h2>
+
+                <!-- Error messages -->
+                {% if messages %}
+                    <ul class="messages">
+                        {% for message in messages %}
+                            <li>{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" name="role" required>
+                        <option value="">Select Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="user">User</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Sign Up</button>
+
+                <div class="login-link">
+                    Already have an account? <a href="{% url 'login_page' %}">Login</a>
+                </div>
+            </form>
+        </div>
     </div>
-  </div>
 </body>
 </html>

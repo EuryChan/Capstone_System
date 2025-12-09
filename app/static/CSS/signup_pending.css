@@ -1,3 +1,8 @@
+/* ===============================
+   PENDING CARD PAGE - RESPONSIVE
+   =============================== */
+
+/* Base Styles */
 body {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
@@ -5,6 +10,8 @@ body {
     align-items: center;
     justify-content: center;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
 .pending-card {
@@ -13,8 +20,10 @@ body {
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     padding: 50px;
     max-width: 500px;
+    width: 100%;
     text-align: center;
     animation: slideIn 0.5s ease-out;
+    box-sizing: border-box;
 }
 
 @keyframes slideIn {
@@ -105,4 +114,107 @@ h2 {
     border-radius: 20px;
     font-weight: 600;
     margin: 20px 0;
+}
+
+/* ===============================
+   RESPONSIVE STYLES
+   =============================== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+    .pending-card {
+        padding: 40px;
+        max-width: 400px;
+    }
+
+    .icon-container {
+        width: 80px;
+        height: 80px;
+    }
+
+    .icon-container i {
+        font-size: 40px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .info-text {
+        font-size: 15px;
+    }
+
+    .btn-back {
+        padding: 10px 25px;
+    }
+
+    .status-badge {
+        padding: 6px 18px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    body {
+        padding: 15px;
+    }
+
+    .pending-card {
+        padding: 30px;
+        max-width: 100%;
+    }
+
+    .icon-container {
+        width: 70px;
+        height: 70px;
+    }
+
+    .icon-container i {
+        font-size: 35px;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    .info-text {
+        font-size: 14px;
+    }
+
+    .btn-back {
+        width: 100%;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .status-badge {
+        padding: 6px 15px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 480px) {
+    h2 {
+        font-size: 1.1rem;
+    }
+
+    .icon-container {
+        width: 60px;
+        height: 60px;
+    }
+
+    .icon-container i {
+        font-size: 30px;
+    }
+
+    .info-text {
+        font-size: 13px;
+    }
+
+    .btn-back {
+        padding: 8px 18px;
+        font-size: 0.85rem;
+    }
 }
